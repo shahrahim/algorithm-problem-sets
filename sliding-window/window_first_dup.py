@@ -32,13 +32,24 @@ def firstDuplicateInWindow(arr: list[int], k: int) -> list[int]:
     for right in range(len(arr)):
         # 1. Expand
         freq[arr[right]] += 1
-        q.append(right)
+        q.append[right]
 
         # 2. Window hits size k
         if right - left + 1 == k:
             # Clean front of queue: evict out-of-window indices OR non-duplicates
-            while q and (q < left or freq[arr[q]] < 2):
+            while q and (q[0] < left or freq[arr[q[0]]] < 2):
                 q.popleft()
+
+            """
+            l
+            2 1 2 4 4 7 9 0 2
+                    r
+
+            q = 0 <- 1 <- 2 <- 3 <- 4
+
+            freq = {2: 2, 1: 1, 4: 2} 
+
+            """
 
             dupes.append(arr[q] if q else -1)
 
